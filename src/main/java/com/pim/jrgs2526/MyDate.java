@@ -44,6 +44,10 @@ public class MyDate {
     }
 
     public MyDate(int day, Months month, int year) {
+        if (month == null)
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
+        if (day < 1 || day > 31)
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
         this.day = day;
         this.month = month;
         this.year = year;
