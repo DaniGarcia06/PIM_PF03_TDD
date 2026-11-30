@@ -48,9 +48,29 @@ public class MyDate {
             throw new IllegalArgumentException(ERR_INVALID_MONTH);
         if (day < 1 || day > 31)
             throw new IllegalArgumentException(ERR_INVALID_DAY);
+        if (day > daysInMonth(month, year))
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
         this.day = day;
         this.month = month;
         this.year = year;
+    }
+
+    private static boolean isLeapYear(int year) {
+        return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    }
+
+    private static int daysInMonth(Months month, int year) {
+        switch (month) {
+            case FEBRUARY:
+                return isLeapYear(year) ? 29 : 28;
+            case APRIL:
+            case JUNE:
+            case SEPTEMBER:
+            case NOVEMBER:
+                return 30;
+            default:
+                return 31;
+        }
     }
 
     public int getDay() {
