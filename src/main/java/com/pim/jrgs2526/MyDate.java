@@ -86,6 +86,8 @@ public class MyDate {
     }
 
     public void setDay(int day) {
+        if (day < 1 || day > daysInMonth(month, year))
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
         this.day = day;
     }
 
