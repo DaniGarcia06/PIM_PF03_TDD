@@ -34,4 +34,42 @@ public class MyDate {
             return null;
         }
     }
+
+    private int day;
+    private Months month;
+    private int year;
+
+    public MyDate() {
+        this(1, Months.JANUARY, 2000);
+    }
+
+    public MyDate(int day, Months month, int year) {
+        this.day = day;
+        this.month = month;
+        this.year = year;
+    }
+
+    public int getDay() {
+        return day;
+    }
+
+    public Months getMonth() {
+        return month;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setDay(int day) {
+        this.day = day;
+    }
+
+    public void setMonth(Months month) {
+        this.month = month;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
 }
