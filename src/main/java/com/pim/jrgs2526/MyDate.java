@@ -90,6 +90,8 @@ public class MyDate {
     }
 
     public void setMonth(Months month) {
+        if (month == null || day > daysInMonth(month, year))
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
         this.month = month;
     }
 
